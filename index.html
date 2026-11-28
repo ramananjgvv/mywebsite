@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
+    <meta charset="UTF-8">
     <!-- The title shows up at the very top tab of your web browser -->
     <title> <my website\>
     </title>
@@ -69,6 +70,87 @@
             color: #211c4b;
             font: inherit;
             cursor: pointer;
+        }
+
+        .weather-section {
+            width: min(100%, 560px);
+            margin: 32px auto 0;
+        }
+
+        .weather-form {
+            display: flex;
+            gap: 8px;
+            margin: 0 auto 16px;
+        }
+
+        .weather-form input {
+            flex: 1;
+            min-width: 0;
+            padding: 10px 12px;
+            border: 1px solid #c4b5fd;
+            border-radius: 6px;
+            color: #211c4b;
+            font: inherit;
+        }
+
+        .weather-form button {
+            padding: 8px 14px;
+            border: 1px solid #c4b5fd;
+            border-radius: 6px;
+            color: #211c4b;
+            font: inherit;
+            cursor: pointer;
+        }
+
+        .weather-form button:disabled {
+            cursor: wait;
+            opacity: 0.65;
+        }
+
+        .weather-status {
+            min-height: 1.5em;
+            margin: 8px 0;
+        }
+
+        .weather-report {
+            padding: 18px;
+            border: 1px solid rgb(255 255 255 / 35%);
+            border-radius: 12px;
+            background: rgb(22 18 55 / 35%);
+            text-align: left;
+        }
+
+        .weather-report h3 {
+            margin: 0;
+        }
+
+        .weather-condition {
+            margin: 4px 0 16px;
+            font-size: 1.1rem;
+        }
+
+        .weather-details {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            margin: 0;
+        }
+
+        .weather-details div {
+            padding: 10px;
+            border-radius: 8px;
+            background: rgb(255 255 255 / 10%);
+        }
+
+        .weather-details dt {
+            font-size: 0.9rem;
+            opacity: 0.85;
+        }
+
+        .weather-details dd {
+            margin: 4px 0 0;
+            font-size: 1.1rem;
+            font-weight: 700;
         }
 
         .toolbar-links {
@@ -167,6 +249,18 @@
         p {
             font-size: 1.15rem;
             line-height: 1.6;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
         }
 
         .painting-section {
@@ -340,6 +434,99 @@
             margin: 0;
         }
 
+        .race-section {
+            width: min(100%, 800px);
+            margin: 40px auto 0;
+        }
+
+        .race-shell {
+            position: relative;
+            width: 100%;
+        }
+
+        #race-canvas {
+            display: block;
+            width: 100%;
+            aspect-ratio: 8 / 5;
+            border: 2px solid rgb(255 255 255 / 75%);
+            border-radius: 14px;
+            background: #17152e;
+            box-shadow: 0 16px 35px rgb(0 0 0 / 28%);
+            touch-action: none;
+        }
+
+        .race-hud {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin: 10px 2px;
+            font-weight: 800;
+        }
+
+        .race-status {
+            min-height: 1.5em;
+            margin: 8px 0;
+        }
+
+        .race-controls {
+            display: grid;
+            grid-template-columns: repeat(3, 120px);
+            grid-template-rows: repeat(2, 44px);
+            justify-content: center;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        #race-accelerator {
+            grid-column: 2;
+            grid-row: 1;
+        }
+
+        #race-left {
+            grid-column: 1;
+            grid-row: 2;
+        }
+
+        #race-brake {
+            grid-column: 2;
+            grid-row: 2;
+        }
+
+        #race-right {
+            grid-column: 3;
+            grid-row: 2;
+        }
+
+        .race-controls button,
+        #start-race,
+        #restart-race {
+            min-width: 92px;
+            min-height: 44px;
+            border: 1px solid #c4b5fd;
+            border-radius: 8px;
+            color: #211c4b;
+            background: #fff;
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .race-controls button {
+            min-width: 92px;
+            font-size: 1.15rem;
+            line-height: 1;
+        }
+
+        .race-controls button:active {
+            transform: translateY(2px);
+            background: #fde68a;
+        }
+
+        #start-race,
+        #restart-race {
+            margin: 8px 6px 0;
+        }
+
         .game-section {
             margin: 40px auto 0;
         }
@@ -386,6 +573,82 @@
             color: #211c4b;
             font: inherit;
             cursor: pointer;
+        }
+
+        .quiz-section {
+            width: min(100%, 560px);
+            margin: 40px auto 0;
+        }
+
+        .quiz-card {
+            padding: 18px;
+            border: 1px solid rgb(255 255 255 / 35%);
+            border-radius: 12px;
+            background: rgb(22 18 55 / 35%);
+        }
+
+        .quiz-progress {
+            margin: 0 0 8px;
+            font-size: 0.95rem;
+        }
+
+        .quiz-question {
+            margin: 0 0 16px;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .quiz-options {
+            display: grid;
+            gap: 8px;
+        }
+
+        .quiz-option,
+        #quiz-next,
+        #quiz-restart {
+            min-height: 44px;
+            padding: 8px 12px;
+            border: 1px solid #c4b5fd;
+            border-radius: 8px;
+            color: #211c4b;
+            background: #fff;
+            font: inherit;
+            cursor: pointer;
+        }
+
+        .quiz-option {
+            text-align: left;
+        }
+
+        .quiz-option:disabled {
+            cursor: default;
+        }
+
+        .quiz-option[data-result="correct"] {
+            border-color: #86efac;
+            background: #dcfce7;
+        }
+
+        .quiz-option[data-result="incorrect"] {
+            border-color: #fca5a5;
+            background: #fee2e2;
+        }
+
+        .quiz-option:focus-visible,
+        #quiz-next:focus-visible,
+        #quiz-restart:focus-visible {
+            outline: 3px solid #fde68a;
+            outline-offset: 3px;
+        }
+
+        .quiz-feedback {
+            min-height: 1.6em;
+            margin: 12px 0;
+        }
+
+        #quiz-next,
+        #quiz-restart {
+            margin-top: 4px;
         }
 
         .notes-section {
@@ -499,9 +762,41 @@
             </form>
             <p id="about">Welcome to my very first website built by me, my name is raj!</p>
             <p>today is a holiday</p>
+            <section class="weather-section" aria-labelledby="weather-title">
+                <h2 id="weather-title">Weather Report</h2>
+                <p>Enter a city to see its current weather.</p>
+                <form id="weather-form" class="weather-form">
+                    <label class="sr-only" for="weather-city">City name</label>
+                    <input id="weather-city" name="city" type="search" maxlength="100" placeholder="Enter a city" required>
+                    <button id="weather-search" type="submit">Get weather</button>
+                </form>
+                <p id="weather-status" class="weather-status" aria-live="polite"></p>
+                <article id="weather-report" class="weather-report" aria-live="polite" hidden>
+                    <h3 id="weather-location"></h3>
+                    <p id="weather-condition" class="weather-condition"></p>
+                    <dl class="weather-details">
+                        <div>
+                            <dt>Temperature</dt>
+                            <dd id="weather-temperature"></dd>
+                        </div>
+                        <div>
+                            <dt>Feels like</dt>
+                            <dd id="weather-feels-like"></dd>
+                        </div>
+                        <div>
+                            <dt>Humidity</dt>
+                            <dd id="weather-humidity"></dd>
+                        </div>
+                        <div>
+                            <dt>Wind</dt>
+                            <dd id="weather-wind"></dd>
+                        </div>
+                    </dl>
+                </article>
+            </section>
             <section class="photobooth-section" aria-labelledby="photobooth-title">
                 <h2 id="photobooth-title">Photobooth</h2>
-                <p>Take pictures with your camera, try a filter, and download your favorites. Photos stay on this device.</p>
+                <p>Take filtered pictures with your camera and download your favorites. Photos stay on this device.</p>
                 <div class="photobooth-tools">
                     <button id="camera-toggle" type="button">Start camera</button>
                     <button id="switch-camera" type="button" disabled>Switch camera</button>
@@ -536,6 +831,26 @@
                     Your browser does not support the painting canvas.
                 </canvas>
             </section>
+            <section class="race-section" aria-labelledby="race-title">
+                <h2 id="race-title">Car Race</h2>
+                <div class="race-hud">
+                    <span>Speed: <strong id="race-speed">0</strong> km/h</span>
+                    <span>Score: <strong id="race-score">0</strong></span>
+                    <span>Best: <strong id="race-best">0</strong></span>
+                </div>
+                <div class="race-shell">
+                    <canvas id="race-canvas" width="800" height="500" aria-label="Car racing game with ramps. Use arrow keys or the arrow buttons to steer, accelerate, brake, and stunt."></canvas>
+                </div>
+                <p id="race-status" class="race-status" aria-live="polite">Press Start Race. Hit ramps, then use ↑ for a front flip, ↓ for a backflip, or ←/→ for a barrel roll.</p>
+                <button id="start-race" type="button">Start Race</button>
+                <button id="restart-race" type="button" hidden>Race Again</button>
+                <div class="race-controls" aria-label="Arrow race controls">
+                    <button id="race-accelerator" type="button" aria-label="Accelerate">↑ Accelerate</button>
+                    <button id="race-left" type="button" aria-label="Steer left">←</button>
+                    <button id="race-brake" type="button" aria-label="Brake">↓ Brake</button>
+                    <button id="race-right" type="button" aria-label="Steer right">→</button>
+                </div>
+            </section>
             <section class="game-section" aria-labelledby="game-title">
                 <h2 id="game-title">Tic Tac Toe</h2>
                 <p id="game-status" class="game-status" aria-live="polite">X's turn</p>
@@ -551,6 +866,18 @@
                     <button class="game-cell" type="button" data-cell="8" aria-label="Row 3, column 3, empty"></button>
                 </div>
                 <button id="reset-game" type="button">New game</button>
+            </section>
+            <section class="quiz-section" aria-labelledby="quiz-title">
+                <h2 id="quiz-title">Quick Quiz</h2>
+                <div class="quiz-card">
+                    <p class="quiz-progress">Each round includes general knowledge and math.</p>
+                    <p id="quiz-progress" class="quiz-progress"></p>
+                    <p id="quiz-question" class="quiz-question"></p>
+                    <div id="quiz-options" class="quiz-options" role="group" aria-labelledby="quiz-question"></div>
+                    <p id="quiz-feedback" class="quiz-feedback" aria-live="polite"></p>
+                    <button id="quiz-next" type="button" hidden>Next question</button>
+                    <button id="quiz-restart" type="button" hidden>Play again</button>
+                </div>
             </section>
             <section class="notes-section" aria-labelledby="notes-title">
                 <h2 id="notes-title">Notes</h2>
@@ -573,6 +900,17 @@
         const pageTitleInput = document.querySelector("#page-title-setting");
         const pageHeading = document.querySelector("#page-title");
         const wallpaperSelector = document.querySelector("#wallpaper");
+        const weatherForm = document.querySelector("#weather-form");
+        const weatherCityInput = document.querySelector("#weather-city");
+        const weatherSearchButton = document.querySelector("#weather-search");
+        const weatherStatus = document.querySelector("#weather-status");
+        const weatherReport = document.querySelector("#weather-report");
+        const weatherLocation = document.querySelector("#weather-location");
+        const weatherCondition = document.querySelector("#weather-condition");
+        const weatherTemperature = document.querySelector("#weather-temperature");
+        const weatherFeelsLike = document.querySelector("#weather-feels-like");
+        const weatherHumidity = document.querySelector("#weather-humidity");
+        const weatherWind = document.querySelector("#weather-wind");
         const cameraPreview = document.querySelector("#camera-preview");
         const cameraPlaceholder = document.querySelector("#camera-placeholder");
         const cameraToggleButton = document.querySelector("#camera-toggle");
@@ -589,6 +927,24 @@
         const gameCells = [...document.querySelectorAll(".game-cell")];
         const gameStatus = document.querySelector("#game-status");
         const resetGameButton = document.querySelector("#reset-game");
+        const quizProgress = document.querySelector("#quiz-progress");
+        const quizQuestion = document.querySelector("#quiz-question");
+        const quizOptions = document.querySelector("#quiz-options");
+        const quizFeedback = document.querySelector("#quiz-feedback");
+        const quizNextButton = document.querySelector("#quiz-next");
+        const quizRestartButton = document.querySelector("#quiz-restart");
+        const raceCanvas = document.querySelector("#race-canvas");
+        const raceContext = raceCanvas.getContext("2d");
+        const raceSpeed = document.querySelector("#race-speed");
+        const raceScore = document.querySelector("#race-score");
+        const raceBest = document.querySelector("#race-best");
+        const raceStatus = document.querySelector("#race-status");
+        const startRaceButton = document.querySelector("#start-race");
+        const restartRaceButton = document.querySelector("#restart-race");
+        const raceLeftButton = document.querySelector("#race-left");
+        const raceRightButton = document.querySelector("#race-right");
+        const raceAcceleratorButton = document.querySelector("#race-accelerator");
+        const raceBrakeButton = document.querySelector("#race-brake");
         const notesForm = document.querySelector("#notes-form");
         const noteTitleInput = document.querySelector("#note-title");
         const noteContentInput = document.querySelector("#note-content");
@@ -605,6 +961,260 @@
             cool: "hue-rotate(165deg) saturate(0.8)",
             vintage: "sepia(0.55) contrast(0.9) saturate(0.8)"
         };
+        const weatherDescriptions = {
+            0: "Clear sky",
+            1: "Mainly clear",
+            2: "Partly cloudy",
+            3: "Overcast",
+            45: "Fog",
+            48: "Depositing rime fog",
+            51: "Light drizzle",
+            53: "Moderate drizzle",
+            55: "Dense drizzle",
+            56: "Light freezing drizzle",
+            57: "Dense freezing drizzle",
+            61: "Slight rain",
+            63: "Moderate rain",
+            65: "Heavy rain",
+            66: "Light freezing rain",
+            67: "Heavy freezing rain",
+            71: "Slight snow",
+            73: "Moderate snow",
+            75: "Heavy snow",
+            77: "Snow grains",
+            80: "Slight rain showers",
+            81: "Moderate rain showers",
+            82: "Violent rain showers",
+            85: "Slight snow showers",
+            86: "Heavy snow showers",
+            95: "Thunderstorm",
+            96: "Thunderstorm with slight hail",
+            99: "Thunderstorm with heavy hail"
+        };
+        const quizQuestionBank = [
+            {
+                question: "Which planet is known as the Red Planet?",
+                options: ["Venus", "Mars", "Jupiter", "Mercury"],
+                answer: "Mars"
+            },
+            {
+                question: "What is the largest ocean on Earth?",
+                options: ["Atlantic Ocean", "Indian Ocean", "Pacific Ocean", "Arctic Ocean"],
+                answer: "Pacific Ocean"
+            },
+            {
+                question: "How many sides does a hexagon have?",
+                options: ["Five", "Six", "Seven", "Eight"],
+                answer: "Six"
+            },
+            {
+                question: "Which animal is the tallest in the world?",
+                options: ["Elephant", "Ostrich", "Giraffe", "Camel"],
+                answer: "Giraffe"
+            },
+            {
+                question: "What do bees collect from flowers to make honey?",
+                options: ["Nectar", "Dew", "Sap", "Pollen only"],
+                answer: "Nectar"
+            },
+            {
+                question: "What is the capital city of Japan?",
+                options: ["Seoul", "Beijing", "Tokyo", "Bangkok"],
+                answer: "Tokyo"
+            },
+            {
+                question: "Which gas do plants absorb from the air?",
+                options: ["Oxygen", "Carbon dioxide", "Helium", "Hydrogen"],
+                answer: "Carbon dioxide"
+            },
+            {
+                question: "How many continents are there on Earth?",
+                options: ["Five", "Six", "Seven", "Eight"],
+                answer: "Seven"
+            },
+            {
+                question: "What is the hardest natural substance?",
+                options: ["Quartz", "Iron", "Diamond", "Granite"],
+                answer: "Diamond"
+            },
+            {
+                question: "Which planet is closest to the Sun?",
+                options: ["Venus", "Mercury", "Earth", "Mars"],
+                answer: "Mercury"
+            },
+            {
+                question: "What is the largest mammal?",
+                options: ["African elephant", "Blue whale", "Giraffe", "Hippopotamus"],
+                answer: "Blue whale"
+            },
+            {
+                question: "How many legs does a spider have?",
+                options: ["Six", "Eight", "Ten", "Twelve"],
+                answer: "Eight"
+            },
+            {
+                question: "Which instrument has black and white keys?",
+                options: ["Violin", "Flute", "Piano", "Trumpet"],
+                answer: "Piano"
+            },
+            {
+                question: "What is H2O commonly known as?",
+                options: ["Salt", "Water", "Oxygen", "Sugar"],
+                answer: "Water"
+            },
+            {
+                question: "Which country is famous for the pyramids of Giza?",
+                options: ["Greece", "Mexico", "Egypt", "India"],
+                answer: "Egypt"
+            },
+            {
+                question: "What is the smallest prime number?",
+                options: ["0", "1", "2", "3"],
+                answer: "2"
+            },
+            {
+                question: "Which bird is often associated with delivering mail in stories?",
+                options: ["Pigeon", "Peacock", "Penguin", "Eagle"],
+                answer: "Pigeon"
+            },
+            {
+                question: "What is the freezing point of water in Celsius?",
+                options: ["0 degrees", "10 degrees", "32 degrees", "100 degrees"],
+                answer: "0 degrees"
+            },
+            {
+                question: "Which season comes after spring?",
+                options: ["Autumn", "Winter", "Summer", "Monsoon"],
+                answer: "Summer"
+            },
+            {
+                question: "What do caterpillars turn into?",
+                options: ["Beetles", "Butterflies", "Dragonflies", "Ants"],
+                answer: "Butterflies"
+            },
+            {
+                category: "math",
+                question: "What is 8 + 7?",
+                options: ["13", "14", "15", "16"],
+                answer: "15"
+            },
+            {
+                category: "math",
+                question: "What is 9 × 6?",
+                options: ["45", "54", "56", "63"],
+                answer: "54"
+            },
+            {
+                category: "math",
+                question: "What is 100 − 37?",
+                options: ["53", "63", "67", "73"],
+                answer: "63"
+            },
+            {
+                category: "math",
+                question: "What is 84 ÷ 12?",
+                options: ["6", "7", "8", "9"],
+                answer: "7"
+            },
+            {
+                category: "math",
+                question: "What is half of 3/4?",
+                options: ["1/4", "3/8", "1/2", "2/3"],
+                answer: "3/8"
+            },
+            {
+                category: "math",
+                question: "A rectangle is 5 cm long and 3 cm wide. What is its area?",
+                options: ["8 cm²", "15 cm²", "16 cm²", "30 cm²"],
+                answer: "15 cm²"
+            },
+            {
+                category: "math",
+                question: "What is 25% of 80?",
+                options: ["10", "15", "20", "25"],
+                answer: "20"
+            },
+            {
+                category: "math",
+                question: "What is the next number: 2, 5, 8, 11, ...?",
+                options: ["12", "13", "14", "15"],
+                answer: "14"
+            },
+            {
+                category: "math",
+                question: "How many degrees are in a right angle?",
+                options: ["45°", "90°", "180°", "360°"],
+                answer: "90°"
+            },
+            {
+                category: "math",
+                question: "What is 12 squared?",
+                options: ["124", "132", "144", "156"],
+                answer: "144"
+            }
+        ];
+        const quizRoundSize = 5;
+        const quizMathQuestionsPerRound = 2;
+        let quizRoundQuestions = [];
+        let recentQuizQuestionIndexes = [];
+        let quizIndex = 0;
+        let quizScore = 0;
+        let quizAnswered = false;
+
+        const getWeather = async (city) => {
+            const geocodingParams = new URLSearchParams({
+                name: city,
+                count: "1",
+                language: "en",
+                format: "json"
+            });
+            const geocodingResponse = await fetch(`https://geocoding-api.open-meteo.com/v1/search?${geocodingParams}`);
+            if (!geocodingResponse.ok) {
+                throw new Error("The city lookup service is unavailable. Please try again later.");
+            }
+
+            const geocodingData = await geocodingResponse.json();
+            const place = geocodingData.results?.[0];
+            if (!place || !Number.isFinite(place.latitude) || !Number.isFinite(place.longitude)) {
+                weatherReport.hidden = true;
+                weatherStatus.textContent = `Couldn't find "${city}". Check the spelling and try again.`;
+                return;
+            }
+
+            const locationName = [place.name, place.admin1, place.country].filter(Boolean).join(", ");
+            const forecastParams = new URLSearchParams({
+                latitude: String(place.latitude),
+                longitude: String(place.longitude),
+                current: "temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m",
+                timezone: "auto"
+            });
+            const forecastResponse = await fetch(`https://api.open-meteo.com/v1/forecast?${forecastParams}`);
+            if (!forecastResponse.ok) {
+                throw new Error("The weather service is unavailable. Please try again later.");
+            }
+
+            const forecastData = await forecastResponse.json();
+            const current = forecastData.current;
+            const requiredValues = [
+                current?.temperature_2m,
+                current?.relative_humidity_2m,
+                current?.apparent_temperature,
+                current?.weather_code,
+                current?.wind_speed_10m
+            ];
+            if (!requiredValues.every(Number.isFinite)) {
+                throw new Error("The weather service returned incomplete data. Please try again later.");
+            }
+
+            weatherLocation.textContent = locationName;
+            weatherCondition.textContent = weatherDescriptions[current.weather_code] || "Current conditions";
+            weatherTemperature.textContent = `${Math.round(current.temperature_2m)} °C`;
+            weatherFeelsLike.textContent = `${Math.round(current.apparent_temperature)} °C`;
+            weatherHumidity.textContent = `${Math.round(current.relative_humidity_2m)}%`;
+            weatherWind.textContent = `${Math.round(current.wind_speed_10m)} km/h`;
+            weatherReport.hidden = false;
+            weatherStatus.textContent = "Current weather";
+        };
         const winningLines = [
             [0, 1, 2], [3, 4, 5], [6, 7, 8],
             [0, 3, 6], [1, 4, 7], [2, 5, 8],
@@ -616,6 +1226,21 @@
         let notes = [];
         let editingNoteId = null;
         let isPainting = false;
+        let raceRunning = false;
+        let raceFrame = null;
+        let raceDistance = 0;
+        let raceRoadOffset = 0;
+        let raceKeys = { left: false, right: false, accelerate: false, brake: false };
+        let raceKph = 45;
+        let racePlayer = { x: 400, y: 420, width: 72, height: 116 };
+        let raceCars = [];
+        let raceRamps = [];
+        let raceJumpFrames = 0;
+        let raceStunt = null;
+        let raceStuntPoints = 0;
+        let raceBestScore = 0;
+        let raceSpawnTimer = 0;
+        let raceRampTimer = 0;
         let cameraStream = null;
         let cameraFacingMode = "user";
         let photos = [];
@@ -749,6 +1374,108 @@
             }
         };
 
+        const shuffleQuizItems = (items) => {
+            const shuffled = [...items];
+            for (let index = shuffled.length - 1; index > 0; index -= 1) {
+                const swapIndex = Math.floor(Math.random() * (index + 1));
+                [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]];
+            }
+            return shuffled;
+        };
+
+        const renderQuizQuestion = () => {
+            const currentQuestion = quizRoundQuestions[quizIndex];
+            quizAnswered = false;
+            quizProgress.textContent = `Question ${quizIndex + 1} of ${quizRoundQuestions.length} · Score: ${quizScore}`;
+            quizQuestion.textContent = currentQuestion.question;
+            quizFeedback.textContent = "";
+            quizOptions.replaceChildren();
+            shuffleQuizItems(currentQuestion.options).forEach((option) => {
+                const button = document.createElement("button");
+                button.type = "button";
+                button.className = "quiz-option";
+                button.dataset.correct = String(option === currentQuestion.answer);
+                button.textContent = option;
+                quizOptions.append(button);
+            });
+            quizNextButton.textContent = quizIndex === quizRoundQuestions.length - 1 ? "See results" : "Next question";
+            quizNextButton.hidden = true;
+            quizRestartButton.hidden = true;
+        };
+
+        const answerQuizQuestion = (event) => {
+            const optionButton = event.target.closest(".quiz-option");
+            if (!optionButton || quizAnswered) {
+                return;
+            }
+
+            quizAnswered = true;
+            const selectedAnswerIsCorrect = optionButton.dataset.correct === "true";
+            const optionButtons = [...quizOptions.querySelectorAll(".quiz-option")];
+            optionButtons.forEach((button) => {
+                button.disabled = true;
+                if (button.dataset.correct === "true") {
+                    button.dataset.result = "correct";
+                } else if (button === optionButton) {
+                    button.dataset.result = "incorrect";
+                }
+            });
+
+            if (selectedAnswerIsCorrect) {
+                quizScore += 1;
+                quizFeedback.textContent = "Correct!";
+            } else {
+                quizFeedback.textContent = `Not quite. The answer is ${quizRoundQuestions[quizIndex].answer}.`;
+            }
+            quizProgress.textContent = `Question ${quizIndex + 1} of ${quizRoundQuestions.length} · Score: ${quizScore}`;
+            quizNextButton.hidden = false;
+        };
+
+        const advanceQuiz = () => {
+            if (quizIndex < quizRoundQuestions.length - 1) {
+                quizIndex += 1;
+                renderQuizQuestion();
+                return;
+            }
+
+            quizProgress.textContent = "Quiz complete!";
+            quizQuestion.textContent = `You scored ${quizScore} out of ${quizRoundQuestions.length}.`;
+            quizOptions.replaceChildren();
+            quizFeedback.textContent = quizScore === quizRoundQuestions.length
+                ? "Perfect score! Great job."
+                : quizScore >= Math.ceil(quizRoundQuestions.length / 2)
+                    ? "Nice work!"
+                    : "Good try! Play again to improve your score.";
+            quizNextButton.hidden = true;
+            quizRestartButton.hidden = false;
+        };
+
+        const restartQuiz = () => {
+            let availableQuestionIndexes = quizQuestionBank
+                .map((_, index) => index)
+                .filter((index) => !recentQuizQuestionIndexes.includes(index));
+            let mathQuestionIndexes = availableQuestionIndexes.filter((index) => quizQuestionBank[index].category === "math");
+            let generalQuestionIndexes = availableQuestionIndexes.filter((index) => quizQuestionBank[index].category !== "math");
+            const generalQuestionsPerRound = quizRoundSize - quizMathQuestionsPerRound;
+            if (mathQuestionIndexes.length < quizMathQuestionsPerRound || generalQuestionIndexes.length < generalQuestionsPerRound) {
+                recentQuizQuestionIndexes = [];
+                availableQuestionIndexes = quizQuestionBank.map((_, index) => index);
+                mathQuestionIndexes = availableQuestionIndexes.filter((index) => quizQuestionBank[index].category === "math");
+                generalQuestionIndexes = availableQuestionIndexes.filter((index) => quizQuestionBank[index].category !== "math");
+            }
+
+            const roundQuestionIndexes = [
+                ...shuffleQuizItems(mathQuestionIndexes).slice(0, quizMathQuestionsPerRound),
+                ...shuffleQuizItems(generalQuestionIndexes).slice(0, generalQuestionsPerRound)
+            ];
+            quizRoundQuestions = shuffleQuizItems(roundQuestionIndexes)
+                .map((index) => quizQuestionBank[index]);
+            recentQuizQuestionIndexes = quizRoundQuestions.map((question) => quizQuestionBank.indexOf(question));
+            quizIndex = 0;
+            quizScore = 0;
+            renderQuizQuestion();
+        };
+
         const getCanvasPoint = (event) => {
             const bounds = paintingCanvas.getBoundingClientRect();
             return {
@@ -756,6 +1483,32 @@
                 y: (event.clientY - bounds.top) * paintingCanvas.height / bounds.height
             };
         };
+
+        const runWeatherLookup = async () => {
+            weatherSearchButton.disabled = true;
+            weatherReport.hidden = true;
+            weatherStatus.textContent = "Looking up current weather...";
+            try {
+                await getWeather(weatherCityInput.value.trim());
+            } catch (error) {
+                weatherStatus.textContent = error instanceof TypeError
+                    ? "Couldn't connect to the weather service. Check your internet connection and try again."
+                    : error.message;
+            } finally {
+                weatherSearchButton.disabled = false;
+            }
+        };
+
+        weatherForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+            const city = weatherCityInput.value.trim();
+            if (!city) {
+                weatherStatus.textContent = "Enter a city name to get the weather.";
+                return;
+            }
+
+            runWeatherLookup();
+        });
 
         const renderPhotos = () => {
             photoGallery.replaceChildren();
@@ -885,7 +1638,7 @@
                 }
                 renderPhotos();
                 photoboothStatus.textContent = photos.length === maxPhotos
-                    ? `Photo captured. The gallery keeps up to ${maxPhotos} photos; the oldest will be replaced next.`
+                    ? `Photo captured. The gallery keeps up to ${maxPhotos} items; the oldest will be replaced next.`
                     : "Photo captured. Download it to keep a copy.";
             }, "image/png");
         };
@@ -957,7 +1710,338 @@
         clearPaintingButton.addEventListener("click", () => {
             paintingContext.clearRect(0, 0, paintingCanvas.width, paintingCanvas.height);
         });
+
+        try {
+            raceBestScore = Number(localStorage.getItem("my-world-race-best") || 0);
+            raceBest.textContent = raceBestScore;
+        } catch {
+            raceBestScore = 0;
+        }
+
+        const drawRoundedCar = (x, y, width, height, color) => {
+            raceContext.fillStyle = "rgb(0 0 0 / 35%)";
+            raceContext.beginPath();
+            raceContext.roundRect(x + 5, y + 8, width, height, 12);
+            raceContext.fill();
+
+            raceContext.fillStyle = color;
+            raceContext.beginPath();
+            raceContext.roundRect(x, y, width, height, 12);
+            raceContext.fill();
+
+            raceContext.fillStyle = "#9bdcff";
+            raceContext.beginPath();
+            raceContext.roundRect(x + 10, y + 20, width - 20, 28, 7);
+            raceContext.fill();
+
+            raceContext.fillStyle = "#17152e";
+            raceContext.fillRect(x - 5, y + 20, 8, 24);
+            raceContext.fillRect(x + width - 3, y + 20, 8, 24);
+            raceContext.fillRect(x - 5, y + height - 32, 8, 24);
+            raceContext.fillRect(x + width - 3, y + height - 32, 8, 24);
+
+            raceContext.fillStyle = "#fff59d";
+            raceContext.beginPath();
+            raceContext.arc(x + 14, y + 8, 5, 0, Math.PI * 2);
+            raceContext.arc(x + width - 14, y + 8, 5, 0, Math.PI * 2);
+            raceContext.fill();
+        };
+
+        const drawRaceRamp = (ramp) => {
+            raceContext.fillStyle = "#20202a";
+            raceContext.beginPath();
+            raceContext.moveTo(ramp.x, ramp.y + ramp.height);
+            raceContext.lineTo(ramp.x + 12, ramp.y + 16);
+            raceContext.lineTo(ramp.x + ramp.width - 12, ramp.y + 16);
+            raceContext.lineTo(ramp.x + ramp.width, ramp.y + ramp.height);
+            raceContext.closePath();
+            raceContext.fill();
+
+            raceContext.fillStyle = "#facc15";
+            raceContext.beginPath();
+            raceContext.moveTo(ramp.x + 8, ramp.y + ramp.height - 4);
+            raceContext.lineTo(ramp.x + 20, ramp.y + 20);
+            raceContext.lineTo(ramp.x + 34, ramp.y + 20);
+            raceContext.lineTo(ramp.x + 24, ramp.y + ramp.height - 4);
+            raceContext.closePath();
+            raceContext.fill();
+            raceContext.beginPath();
+            raceContext.moveTo(ramp.x + 42, ramp.y + ramp.height - 4);
+            raceContext.lineTo(ramp.x + 52, ramp.y + 20);
+            raceContext.lineTo(ramp.x + 66, ramp.y + 20);
+            raceContext.lineTo(ramp.x + 58, ramp.y + ramp.height - 4);
+            raceContext.closePath();
+            raceContext.fill();
+            raceContext.beginPath();
+            raceContext.moveTo(ramp.x + 76, ramp.y + ramp.height - 4);
+            raceContext.lineTo(ramp.x + 82, ramp.y + 20);
+            raceContext.lineTo(ramp.x + 92, ramp.y + 20);
+            raceContext.lineTo(ramp.x + 92, ramp.y + ramp.height - 4);
+            raceContext.closePath();
+            raceContext.fill();
+        };
+
+        const drawRace = () => {
+            raceContext.fillStyle = "#5a9f3d";
+            raceContext.fillRect(0, 0, raceCanvas.width, raceCanvas.height);
+
+            raceContext.fillStyle = "#3c3c48";
+            raceContext.fillRect(120, 0, 560, raceCanvas.height);
+
+            raceContext.fillStyle = "#f5f5f5";
+            raceContext.fillRect(120, 0, 14, raceCanvas.height);
+            raceContext.fillRect(666, 0, 14, raceCanvas.height);
+
+            raceContext.fillStyle = "#d8d8d8";
+            for (let y = (raceRoadOffset % 100) - 100; y < raceCanvas.height; y += 100) {
+                raceContext.fillRect(305, y, 8, 48);
+                raceContext.fillRect(487, y, 8, 48);
+            }
+
+            raceRamps.forEach(drawRaceRamp);
+            raceCars.forEach((car) => drawRoundedCar(car.x, car.y, car.width, car.height, car.color));
+            let carY = racePlayer.y;
+            if (raceJumpFrames > 0) {
+                const progress = 1 - raceJumpFrames / 54;
+                const lift = Math.sin(progress * Math.PI) * 55;
+                carY -= lift;
+                raceContext.save();
+                raceContext.translate(racePlayer.x + racePlayer.width / 2, carY + racePlayer.height / 2);
+                if (raceStunt?.type === "roll" || raceStunt?.type === "spin") {
+                    raceContext.rotate(progress * Math.PI * 2 * (raceStunt.direction || 1));
+                    if (raceStunt.type === "roll") {
+                        raceContext.scale(Math.max(0.25, Math.abs(Math.cos(progress * Math.PI * 2))), 1);
+                    }
+                } else if (raceStunt?.type === "flip") {
+                    raceContext.scale(1, Math.max(0.25, Math.abs(Math.cos(progress * Math.PI * 2))));
+                } else {
+                    raceContext.scale(1.12, 1.12);
+                }
+                drawRoundedCar(-racePlayer.width / 2, -racePlayer.height / 2, racePlayer.width, racePlayer.height, "#ef4444");
+                raceContext.restore();
+            } else {
+                drawRoundedCar(racePlayer.x, carY, racePlayer.width, racePlayer.height, "#ef4444");
+            }
+        };
+
+        const endRace = () => {
+            raceRunning = false;
+            cancelAnimationFrame(raceFrame);
+            const finalScore = Math.floor(raceDistance + raceStuntPoints);
+            raceStatus.textContent = `Crash! You scored ${finalScore}. Try again!`;
+            if (finalScore > raceBestScore) {
+                raceBestScore = finalScore;
+                raceBest.textContent = raceBestScore;
+                try {
+                    localStorage.setItem("my-world-race-best", String(raceBestScore));
+                } catch {}
+            }
+            startRaceButton.hidden = true;
+            restartRaceButton.hidden = false;
+        };
+
+        const spawnRaceCar = () => {
+            const laneX = [180, 290, 400, 510, 620];
+            const lane = laneX[Math.floor(Math.random() * laneX.length)] - 36;
+            const colors = ["#f59e0b", "#3b82f6", "#22c55e", "#a855f7", "#ec4899"];
+            raceCars.push({
+                x: lane,
+                y: -120,
+                width: 72,
+                height: 116,
+                speed: 4 + Math.random() * 3,
+                color: colors[Math.floor(Math.random() * colors.length)]
+            });
+        };
+
+        const spawnRaceRamp = () => {
+            const laneX = [180, 290, 400, 510, 620];
+            const lane = laneX[Math.floor(Math.random() * laneX.length)] - 48;
+            raceRamps.push({ x: lane, y: -70, width: 96, height: 62 });
+        };
+
+        const chooseRaceStunt = () => {
+            if (raceKeys.left && raceKeys.right) {
+                return { name: "360 spin", points: 200, type: "spin", direction: 1 };
+            }
+            if (raceKeys.accelerate && (raceKeys.left || raceKeys.right)) {
+                return { name: "corkscrew", points: 175, type: "spin", direction: raceKeys.left ? -1 : 1 };
+            }
+            if (raceKeys.brake && (raceKeys.left || raceKeys.right)) {
+                return { name: "twisted backflip", points: 200, type: "spin", direction: raceKeys.left ? -1 : 1 };
+            }
+            if (raceKeys.accelerate) {
+                return { name: "front flip", points: 125, type: "flip", direction: 1 };
+            }
+            if (raceKeys.brake) {
+                return { name: "backflip", points: 125, type: "flip", direction: -1 };
+            }
+            if (raceKeys.left || raceKeys.right) {
+                return { name: "barrel roll", points: 100, type: "roll", direction: raceKeys.left ? -1 : 1 };
+            }
+            return { name: "clean jump", points: 50, type: "jump", direction: 1 };
+        };
+
+        const raceLoop = () => {
+            if (!raceRunning) return;
+
+            if (raceKeys.accelerate) {
+                raceKph = Math.min(240, raceKph + 0.8);
+            } else if (raceKeys.brake) {
+                raceKph = Math.max(20, raceKph - 1.5);
+            } else {
+                raceKph = Math.max(45, raceKph - 0.12);
+            }
+
+            const speed = 2 + raceKph / 18;
+            raceRoadOffset += speed;
+            raceDistance += speed / 7;
+
+            if (raceKeys.left) racePlayer.x -= 7;
+            if (raceKeys.right) racePlayer.x += 7;
+            racePlayer.x = Math.max(145, Math.min(583, racePlayer.x));
+
+            raceSpawnTimer += 1;
+            if (raceSpawnTimer > Math.max(38, 78 - raceDistance / 35)) {
+                spawnRaceCar();
+                raceSpawnTimer = 0;
+            }
+
+            raceRampTimer += 1;
+            if (raceRampTimer > 210) {
+                spawnRaceRamp();
+                raceRampTimer = 0;
+            }
+
+            raceCars.forEach((car) => {
+                car.y += speed + car.speed;
+            });
+            raceCars = raceCars.filter((car) => car.y < raceCanvas.height + 130);
+
+            raceRamps.forEach((ramp) => {
+                ramp.y += speed;
+            });
+            raceRamps = raceRamps.filter((ramp) => ramp.y < raceCanvas.height + ramp.height);
+
+            const wasAirborne = raceJumpFrames > 0;
+            if (wasAirborne) {
+                raceJumpFrames -= 1;
+                if (raceJumpFrames === 0 && raceStunt) {
+                    raceStuntPoints += raceStunt.points;
+                    raceStatus.textContent = `${raceStunt.name}! +${raceStunt.points} stunt points`;
+                    raceStunt = null;
+                }
+            } else {
+                const playerBox = { left: racePlayer.x + 7, right: racePlayer.x + racePlayer.width - 7, top: racePlayer.y + 8, bottom: racePlayer.y + racePlayer.height - 8 };
+                const rampIndex = raceRamps.findIndex((ramp) =>
+                    playerBox.left < ramp.x + ramp.width && playerBox.right > ramp.x &&
+                    playerBox.top < ramp.y + ramp.height && playerBox.bottom > ramp.y
+                );
+                if (rampIndex !== -1) {
+                    raceRamps.splice(rampIndex, 1);
+                    raceJumpFrames = 54;
+                    raceStunt = { name: "clean jump", points: 50, type: "jump", direction: 1 };
+                    raceStatus.textContent = "Ramp! Choose a stunt while airborne.";
+                }
+            }
+
+            if (raceJumpFrames > 0 && (raceKeys.left || raceKeys.right || raceKeys.accelerate || raceKeys.brake)) {
+                const nextStunt = chooseRaceStunt();
+                if (raceStunt?.name !== nextStunt.name) {
+                    raceStunt = nextStunt;
+                    raceStatus.textContent = `Stunt: ${raceStunt.name}!`;
+                }
+            }
+
+            const playerBox = { left: racePlayer.x + 7, right: racePlayer.x + racePlayer.width - 7, top: racePlayer.y + 8, bottom: racePlayer.y + racePlayer.height - 8 };
+            if (raceJumpFrames === 0) {
+                for (const car of raceCars) {
+                    const carBox = { left: car.x + 7, right: car.x + car.width - 7, top: car.y + 8, bottom: car.y + car.height - 8 };
+                    if (playerBox.left < carBox.right && playerBox.right > carBox.left && playerBox.top < carBox.bottom && playerBox.bottom > carBox.top) {
+                        endRace();
+                        drawRace();
+                        return;
+                    }
+                }
+            }
+
+            raceSpeed.textContent = Math.round(raceKph);
+            raceScore.textContent = Math.floor(raceDistance + raceStuntPoints);
+            drawRace();
+            raceFrame = requestAnimationFrame(raceLoop);
+        };
+
+        const startRace = () => {
+            cancelAnimationFrame(raceFrame);
+            raceRunning = true;
+            raceDistance = 0;
+            raceRoadOffset = 0;
+            raceSpawnTimer = 0;
+            raceRampTimer = 0;
+            raceCars = [];
+            raceRamps = [{ x: 352, y: 280, width: 96, height: 62 }];
+            raceJumpFrames = 0;
+            raceStunt = null;
+            raceStuntPoints = 0;
+            raceKeys = { left: false, right: false, accelerate: false, brake: false };
+            raceKph = 45;
+            racePlayer.x = 364;
+            raceSpeed.textContent = "45";
+            raceScore.textContent = "0";
+            raceStatus.textContent = "Go! Dodge the other cars.";
+            startRaceButton.hidden = true;
+            restartRaceButton.hidden = true;
+            drawRace();
+            raceFrame = requestAnimationFrame(raceLoop);
+        };
+
+        startRaceButton.addEventListener("click", startRace);
+        restartRaceButton.addEventListener("click", startRace);
+
+        const setRaceKey = (direction, pressed) => {
+            raceKeys[direction] = pressed;
+        };
+
+        window.addEventListener("keydown", (event) => {
+            if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "a", "A", "d", "D", "w", "W", "s", "S", " "].includes(event.key)) {
+                if (["ArrowLeft", "a", "A"].includes(event.key)) setRaceKey("left", true);
+                if (["ArrowRight", "d", "D"].includes(event.key)) setRaceKey("right", true);
+                if (["ArrowUp", "w", "W"].includes(event.key)) setRaceKey("accelerate", true);
+                if (["ArrowDown", "s", "S", " "].includes(event.key)) setRaceKey("brake", true);
+                event.preventDefault();
+            }
+        });
+        window.addEventListener("keyup", (event) => {
+            if (["ArrowLeft", "a", "A"].includes(event.key)) setRaceKey("left", false);
+            if (["ArrowRight", "d", "D"].includes(event.key)) setRaceKey("right", false);
+            if (["ArrowUp", "w", "W"].includes(event.key)) setRaceKey("accelerate", false);
+            if (["ArrowDown", "s", "S", " "].includes(event.key)) setRaceKey("brake", false);
+        });
+
+        const holdRaceButton = (button, direction) => {
+            button.addEventListener("pointerdown", (event) => {
+                event.preventDefault();
+                button.setPointerCapture(event.pointerId);
+                setRaceKey(direction, true);
+            });
+            button.addEventListener("pointerup", () => setRaceKey(direction, false));
+            button.addEventListener("pointercancel", () => setRaceKey(direction, false));
+            button.addEventListener("pointerleave", (event) => {
+                if (event.buttons === 0) setRaceKey(direction, false);
+            });
+        };
+        holdRaceButton(raceLeftButton, "left");
+        holdRaceButton(raceRightButton, "right");
+        holdRaceButton(raceAcceleratorButton, "accelerate");
+        holdRaceButton(raceBrakeButton, "brake");
+
+        drawRace();
+
         gameCells.forEach((cell) => cell.addEventListener("click", playTurn));
+        quizOptions.addEventListener("click", answerQuizQuestion);
+        quizNextButton.addEventListener("click", advanceQuiz);
+        quizRestartButton.addEventListener("click", restartQuiz);
+        restartQuiz();
         resetGameButton.addEventListener("click", () => {
             gameBoard = Array(9).fill("");
             currentPlayer = "X";
