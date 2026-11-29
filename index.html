@@ -102,21 +102,6 @@
             cursor: pointer;
         }
 
-        .weather-location-button {
-            margin: -8px auto 16px;
-            padding: 8px 14px;
-            border: 1px solid #c4b5fd;
-            border-radius: 6px;
-            color: #211c4b;
-            font: inherit;
-            cursor: pointer;
-        }
-
-        .weather-location-button:disabled {
-            cursor: wait;
-            opacity: 0.65;
-        }
-
         .weather-form button:disabled {
             cursor: wait;
             opacity: 0.65;
@@ -785,7 +770,6 @@
                     <input id="weather-city" name="city" type="search" maxlength="100" placeholder="Enter a city" required>
                     <button id="weather-search" type="submit">Get weather</button>
                 </form>
-                <button id="use-my-location" class="weather-location-button" type="button">Use my location</button>
                 <p id="weather-status" class="weather-status" aria-live="polite"></p>
                 <article id="weather-report" class="weather-report" aria-live="polite" hidden>
                     <h3 id="weather-location"></h3>
@@ -919,7 +903,6 @@
         const weatherForm = document.querySelector("#weather-form");
         const weatherCityInput = document.querySelector("#weather-city");
         const weatherSearchButton = document.querySelector("#weather-search");
-        const useMyLocationButton = document.querySelector("#use-my-location");
         const weatherStatus = document.querySelector("#weather-status");
         const weatherReport = document.querySelector("#weather-report");
         const weatherLocation = document.querySelector("#weather-location");
@@ -1233,41 +1216,6 @@
             weatherStatus.textContent = "Current weather";
         };
 
-        const getWeatherByCoordinates = async (latitude, longitude) => {
-            const forecastParams = new URLSearchParams({
-                latitude: String(latitude),
-                longitude: String(longitude),
-                current: "temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m",
-                timezone: "auto"
-            });
-            const forecastResponse = await fetch(`https://api.open-meteo.com/v1/forecast?${forecastParams}`);
-            if (!forecastResponse.ok) {
-                throw new Error("The weather service is unavailable. Please try again later.");
-            }
-
-            const forecastData = await forecastResponse.json();
-            const current = forecastData.current;
-            const requiredValues = [
-                current?.temperature_2m,
-                current?.relative_humidity_2m,
-                current?.apparent_temperature,
-                current?.weather_code,
-                current?.wind_speed_10m
-            ];
-            if (!requiredValues.every(Number.isFinite)) {
-                throw new Error("The weather service returned incomplete data. Please try again later.");
-            }
-
-            weatherLocation.textContent = `Current location (${latitude.toFixed(2)}, ${longitude.toFixed(2)})`;
-            weatherCondition.textContent = weatherDescriptions[current.weather_code] || "Current conditions";
-            weatherTemperature.textContent = `${Math.round(current.temperature_2m)} °C`;
-            weatherFeelsLike.textContent = `${Math.round(current.apparent_temperature)} °C`;
-            weatherHumidity.textContent = `${Math.round(current.relative_humidity_2m)}%`;
-            weatherWind.textContent = `${Math.round(current.wind_speed_10m)} km/h`;
-            weatherReport.hidden = false;
-            weatherStatus.textContent = "Current weather at your location";
-        };
-
         const winningLines = [
             [0, 1, 2], [3, 4, 5], [6, 7, 8],
             [0, 3, 6], [1, 4, 7], [2, 5, 8],
@@ -1562,52 +1510,6 @@
 
             runWeatherLookup();
         });
-
-        const useCurrentLocation = () => {
-            if (!navigator.geolocation) {
-                weatherStatus.textContent = "Location services are not supported by this browser.";
-                return;
-            }
-
-            useMyLocationButton.disabled = true;
-            weatherSearchButton.disabled = true;
-            weatherReport.hidden = true;
-            weatherStatus.textContent = "Getting your location...";
-
-            navigator.geolocation.getCurrentPosition(
-                async (position) => {
-                    try {
-                        await getWeatherByCoordinates(position.coords.latitude, position.coords.longitude);
-                        weatherCityInput.value = "";
-                    } catch (error) {
-                        weatherStatus.textContent = error instanceof TypeError
-                            ? "Couldn't connect to the weather service. Check your internet connection and try again."
-                            : error.message;
-                    } finally {
-                        useMyLocationButton.disabled = false;
-                        weatherSearchButton.disabled = false;
-                    }
-                },
-                (error) => {
-                    useMyLocationButton.disabled = false;
-                    weatherSearchButton.disabled = false;
-                    if (error.code === error.PERMISSION_DENIED) {
-                        weatherStatus.textContent = "Location permission was denied. Enable it in browser settings or enter a city.";
-                    } else if (error.code === error.POSITION_UNAVAILABLE) {
-                        weatherStatus.textContent = "Your location is currently unavailable. Try again or enter a city.";
-                    } else {
-                        weatherStatus.textContent = "Finding your location took too long. Check that location is enabled in your browser and device settings, then try again or enter a city.";
-                    }
-                },
-                { enableHighAccuracy: false, timeout: 60000, maximumAge: 600000 }
-            );
-        };
-
-        useMyLocationButton.addEventListener("click", useCurrentLocation);
-
-        if (window.isSecureContext) {
-            useCurrentLocation();
-        }
 
         const renderPhotos = () => {
             photoGallery.replaceChildren();
