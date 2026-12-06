@@ -2,9 +2,19 @@
 <html>
 <head>
     <meta charset="UTF-8">
-    <!-- The title shows up at the very top tab of your web browser -->
-    <title> <my website\>
-    </title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Explore Raj's interactive personal website, with a weather report, photobooth, painting canvas, games, quiz, and notes.">
+    <meta name="theme-color" content="#312e81">
+    <link rel="canonical" href="https://www.myworld.com/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.myworld.com/">
+    <meta property="og:title" content="My World | Raj's Interactive Website">
+    <meta property="og:description" content="Explore a photobooth, painting canvas, games, quiz, weather report, and more.">
+    <meta property="og:site_name" content="My World">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="My World | Raj's Interactive Website">
+    <meta name="twitter:description" content="Explore a photobooth, painting canvas, games, quiz, weather report, and more.">
+    <title>My World | Raj's Interactive Website</title>
     <style>
         body {
             min-height: 100vh;
@@ -42,33 +52,125 @@
             font-weight: 700;
         }
 
-        .page-search {
-            display: flex;
-            gap: 8px;
-            width: min(100%, 520px);
-            margin: 24px auto;
-        }
-
         .toolbar-settings {
             justify-self: end;
         }
 
-        .page-search input {
+        .raj-chat {
+            width: min(100%, 720px);
+            margin: 18px auto 0;
+            overflow: hidden;
+            border: 1px solid rgb(255 255 255 / 38%);
+            border-radius: 10px;
+            background: rgb(22 18 55 / 58%);
+            box-shadow: 0 18px 45px rgb(24 14 58 / 24%);
+            text-align: left;
+        }
+
+        .raj-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 16px;
+            border-bottom: 1px solid rgb(255 255 255 / 18%);
+        }
+
+        .raj-avatar {
+            display: grid;
+            width: 38px;
+            height: 38px;
+            flex: 0 0 auto;
+            place-items: center;
+            border-radius: 50%;
+            background: #fbbf24;
+            color: #2b2359;
+            font-weight: 900;
+        }
+
+        .raj-header strong,
+        .raj-header span {
+            display: block;
+        }
+
+        .raj-header span {
+            margin-top: 2px;
+            font-size: 0.78rem;
+            color: #c4b5fd;
+        }
+
+        .raj-messages {
+            display: flex;
+            height: 300px;
+            overflow-y: auto;
+            flex-direction: column;
+            gap: 10px;
+            padding: 16px;
+        }
+
+        .raj-message {
+            max-width: 82%;
+            margin: 0;
+            padding: 10px 12px;
+            border-radius: 8px;
+            line-height: 1.45;
+            white-space: pre-wrap;
+        }
+
+        .raj-message.assistant {
+            align-self: flex-start;
+            background: rgb(255 255 255 / 12%);
+            border-bottom-left-radius: 2px;
+        }
+
+        .raj-message.user {
+            align-self: flex-end;
+            background: #fef3c7;
+            color: #211c4b;
+            border-bottom-right-radius: 2px;
+        }
+
+        .raj-suggestions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 0 16px 12px;
+        }
+
+        .raj-suggestions button {
+            padding: 7px 10px;
+            border: 1px solid rgb(255 255 255 / 30%);
+            border-radius: 999px;
+            background: rgb(255 255 255 / 8%);
+            color: #fff;
+            font: inherit;
+            cursor: pointer;
+        }
+
+        .raj-form {
+            display: flex;
+            gap: 8px;
+            padding: 12px;
+            border-top: 1px solid rgb(255 255 255 / 18%);
+        }
+
+        .raj-form input {
             flex: 1;
             min-width: 0;
-            padding: 8px;
+            padding: 10px 12px;
             border: 1px solid #c4b5fd;
             border-radius: 6px;
             color: #211c4b;
             font: inherit;
         }
 
-        .page-search button {
-            padding: 8px 12px;
-            border: 1px solid #c4b5fd;
+        .raj-form button {
+            min-width: 48px;
+            border: 1px solid #fbbf24;
             border-radius: 6px;
+            background: #fbbf24;
             color: #211c4b;
             font: inherit;
+            font-weight: 800;
             cursor: pointer;
         }
 
@@ -756,12 +858,30 @@
     <main id="home">
         <section aria-labelledby="page-title">
             <h1 id="page-title">Hello, World! 🚀</h1>
-            <form class="page-search" action="https://www.google.com/search" method="get" role="search">
-                <input type="search" name="q" aria-label="Search Google" placeholder="Search the web" required>
-                <button type="submit">Search</button>
-            </form>
             <p id="about">Welcome to my very first website built by me, my name is raj!</p>
             <p>today is a holiday</p>
+            <section class="raj-chat" aria-labelledby="raj-title">
+                <header class="raj-header">
+                    <div class="raj-avatar" aria-hidden="true">R</div>
+                    <div>
+                        <strong id="raj-title">Raj AI</strong>
+                        <span>Local assistant · ready to help</span>
+                    </div>
+                </header>
+                <div id="raj-messages" class="raj-messages" role="log" aria-live="polite" aria-label="Chat with Raj">
+                    <p class="raj-message assistant">Hello! I'm Raj. Ask me for ideas, a quick explanation, or help planning your day.</p>
+                </div>
+                <div class="raj-suggestions" aria-label="Suggested prompts">
+                    <button type="button" data-raj-prompt="Give me a productive plan for today">Plan my day</button>
+                    <button type="button" data-raj-prompt="Explain a difficult idea in simple words">Explain simply</button>
+                    <button type="button" data-raj-prompt="Give me three creative ideas for a website">Website ideas</button>
+                </div>
+                <form id="raj-form" class="raj-form">
+                    <label class="sr-only" for="raj-input">Message Raj</label>
+                    <input id="raj-input" type="text" maxlength="500" placeholder="Ask Raj anything" autocomplete="off" required>
+                    <button type="submit" aria-label="Send message">↑</button>
+                </form>
+            </section>
             <section class="weather-section" aria-labelledby="weather-title">
                 <h2 id="weather-title">Weather Report</h2>
                 <p>Enter a city to see its current weather.</p>
@@ -900,6 +1020,60 @@
         const pageTitleInput = document.querySelector("#page-title-setting");
         const pageHeading = document.querySelector("#page-title");
         const wallpaperSelector = document.querySelector("#wallpaper");
+        const rajForm = document.querySelector("#raj-form");
+        const rajInput = document.querySelector("#raj-input");
+        const rajMessages = document.querySelector("#raj-messages");
+
+        const addRajMessage = (text, sender) => {
+            const message = document.createElement("p");
+            message.className = `raj-message ${sender}`;
+            message.textContent = text;
+            rajMessages.append(message);
+            rajMessages.scrollTop = rajMessages.scrollHeight;
+        };
+
+        const rajReply = (message) => {
+            const text = message.toLowerCase();
+            if (/hello|hi\b|hey/.test(text)) {
+                return "Hi! What are you working on today?";
+            }
+            if (/plan|today|schedule|productive/.test(text)) {
+                return "Here's a simple plan:\n1. Choose one important result for today.\n2. Work on it for 45 minutes with notifications off.\n3. Take a 10-minute break.\n4. Review progress and repeat twice.\n5. Finish by writing tomorrow's first step.";
+            }
+            if (/explain|difficult|simple/.test(text)) {
+                return "Sure. Tell me the concept you'd like explained, and I'll simplify it using a short example.";
+            }
+            if (/website|webpage|idea|ideas/.test(text)) {
+                return "Three strong ideas: build a personal learning dashboard, a photo journal with searchable memories, or a collaborative reading tracker. Start with the smallest useful version first.";
+            }
+            if (/name|who are you|what are you/.test(text)) {
+                return "I'm Raj, a friendly local AI assistant. I can chat, organize ideas, and help you work through problems without a paid API.";
+            }
+            if (/weather|forecast|temperature/.test(text)) {
+                return "Use the Weather Report below to enter a city. I can also help you choose what to wear once you have the temperature and conditions.";
+            }
+            if (/thank|thanks/.test(text)) {
+                return "You're welcome. I'm here whenever you need another idea.";
+            }
+            return "I can help with that. Try breaking it into a goal, a constraint, and the next action. For example: what outcome do you want, what is getting in the way, and what could you try next?";
+        };
+
+        rajForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+            const message = rajInput.value.trim();
+            if (!message) return;
+            addRajMessage(message, "user");
+            rajInput.value = "";
+            addRajMessage(rajReply(message), "assistant");
+            rajInput.focus();
+        });
+
+        document.querySelectorAll("[data-raj-prompt]").forEach((button) => {
+            button.addEventListener("click", () => {
+                rajInput.value = button.dataset.rajPrompt;
+                rajForm.requestSubmit();
+            });
+        });
         const weatherForm = document.querySelector("#weather-form");
         const weatherCityInput = document.querySelector("#weather-city");
         const weatherSearchButton = document.querySelector("#weather-search");
